@@ -1,0 +1,15 @@
+2026-12-23. GNU/Linux x86-64. GCC, ASan and UBSan. Lean 4.19.0.
+sh lanes/check.sh from a checkout with the archived samples, exit 0.
+The full separate sanitizer run for align.c also matched all 24 files of
+ordered ID pairs and all rows in layers.csv byte-for-byte.
+50000 parser mutations, 10000 random catalogs, 20000 price comparisons passed. beta interval 0.26168621,0.26168622
+native chart, signed, alignment and coverage checks passed
+50000 parser mutations, 10000 random catalogs, 20000 price comparisons passed. beta interval 0.26168621,0.26168622
+safe chart, signed, alignment and coverage checks passed
+Cubic and square counts at 44 prime powers agree.
+400 random gcd reductions, 3 deep classes, 5000 positive realizations and 20000 derivative trials passed.
+raw=17/17 deconvolved=17/17 joint_root_calls=7/7 max_error=3.6759e-04 tail_effect_bound=1.5727e-03 l_inf_amplifier=1.7645e+01
+ordered_pairs_including_square_moduli=9/49
+sign_shuffles=256 mean_phase=11.762/17 mean_rounded_square=16.641/17 best_phase=17 ties=2 even_square=17/17
+'ForgeLayer.one_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForgeLayer.lower' depends on axioms: [propext]
