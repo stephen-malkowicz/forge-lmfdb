@@ -1,0 +1,1 @@
+good_primes=667 coupled_lifts=3000 signed_carries=300000
