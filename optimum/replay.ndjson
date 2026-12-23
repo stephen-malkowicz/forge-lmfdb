@@ -1,0 +1,4 @@
+{"mode":"mixed","gates":1140,"moduli":64,"outputs":38,"steps":306,"runs":31,"slots":50,"tape_bytes":6726,"vector_blocks":8,"map_ns":17777,"prepare_ns":161713,"run_ns":19920,"write_close_ns":42974,"total_ns":242384}
+{"mode":"plain","gates":1140,"moduli":64,"outputs":38,"steps":1142,"runs":0,"slots":90,"tape_bytes":22992,"vector_blocks":8,"map_ns":12629,"prepare_ns":42114,"run_ns":70606,"write_close_ns":33129,"total_ns":158478}
+{"mode":"binary","gates":1140,"moduli":64,"outputs":38,"steps":1050,"runs":27,"slots":90,"tape_bytes":21206,"vector_blocks":8,"map_ns":12889,"prepare_ns":50286,"run_ns":85188,"write_close_ns":48883,"total_ns":197246}
+{"mode":"scalar","gates":1140,"moduli":64,"outputs":38,"steps":306,"runs":31,"slots":50,"tape_bytes":6726,"vector_blocks":0,"map_ns":13410,"prepare_ns":134993,"run_ns":86279,"write_close_ns":46079,"total_ns":280761}

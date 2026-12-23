@@ -1,0 +1,106 @@
+{
+  "schema": "forge-lf/staged-crossing/3",
+  "edition": "2026-12-23",
+  "parent": "../reuse/research.json",
+  "lane": 3,
+  "proof_target": {
+    "stages": 3,
+    "budget": "2G",
+    "width": "o(L) at both cuts",
+    "coverage_min": "2^(-0.6L)",
+    "cofinal": true,
+    "status": "open",
+    "limitation": "True terminal readings for a word do not supply a complete accepted history."
+  },
+  "fixture": {
+    "n": 4,
+    "x": 5,
+    "y": 13,
+    "k": 36,
+    "m": 65,
+    "outputs": 19,
+    "encoding": "38 pointers in signed pairs",
+    "cut_limit": 16
+  },
+  "claims": [
+    {
+      "id": "word.basis",
+      "note": "Rows.md",
+      "status": "identity_and_conditional_upper",
+      "claim": "Row coefficients cost at most 2 log2 P + O(n) bits. Additional carries, row construction and operations are charged separately.",
+      "dependencies": [
+        "PCB 2.3 true NQ tail and polynomial row hypotheses",
+        "PA scalar bound for refined gate estimate only"
+      ]
+    },
+    {
+      "id": "word.batch",
+      "note": "Rows.md",
+      "status": "matching_asymptotic_order",
+      "claim": "Worst-case total cost Theta_{F,C}(mn log(3h)/log n) when permutations vary within fixed groups of h rows.",
+      "dependencies": [
+        "same labeled table",
+        "h divides n",
+        "n log n <= m <= n^C",
+        "fixed r > 2",
+        "terminal only"
+      ]
+    },
+    {
+      "id": "sentinel.slack",
+      "note": "Bounds.md",
+      "status": "conditional_upper",
+      "claim": "Two lower and two strict upper natural slacks of a sentinel together cost at most (3/2+o(1))log2 D scalar bits plus lower-order operations.",
+      "dependencies": [
+        "PCB 2.3 sentinel sparsity and even k"
+      ]
+    },
+    {
+      "id": "word.floor",
+      "note": "Optima.md",
+      "status": "computer_assisted_lower",
+      "gates_min": 34,
+      "stage_cap_min": 12,
+      "controls": [
+        "floor.ndjson",
+        "bands.ndjson"
+      ],
+      "scope": "all positive zero/one +,* graphs with the specified 19 signed readings"
+    },
+    {
+      "id": "word.joint",
+      "note": "Optima.md",
+      "status": "finite_optimum",
+      "stage_cap": 380,
+      "gates": 1140,
+      "cuts": [
+        380,
+        760
+      ],
+      "live": [
+        16,
+        16
+      ],
+      "fixture": "joint.fg",
+      "controls": [
+        "joint.ndjson",
+        "joint-cuts.ndjson"
+      ],
+      "scope": "one deterministic head per field and suffix length, radix caps 48 through 128, suffix length <= 7, at most one crossing field, sparse tables and fixed 345 gate kernel"
+    },
+    {
+      "id": "replay.slots",
+      "note": "Batch.md",
+      "status": "fixed_order_optimum",
+      "scope": "compiled tape without spills or value aliasing",
+      "control": "mixed.ndjson"
+    },
+    {
+      "id": "support.histogram",
+      "note": "Wide.md",
+      "status": "matching_asymptotic_order",
+      "claim": "Theta(n+B) for fixed B in 1..64, exact counts",
+      "control": "wide.ndjson"
+    }
+  ]
+}

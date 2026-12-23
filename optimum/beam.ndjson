@@ -1,0 +1,1 @@
+{"growth_floor":398,"floor_radix":18,"width":16,"radices":43,"best_radix":58,"body":769,"tail":383,"dictionary_cap":435,"dictionary_gates":1305,"cuts":[435,870],"carry":[11,7],"local_gates":1304,"volume_floor":435,"min_cap":435,"local_cuts":[435,870],"live":[16,16],"peak":59,"pairs_at_min":1,"search_ns":1003318499,"build_ns":22837364}

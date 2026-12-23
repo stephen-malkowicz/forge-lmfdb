@@ -1,0 +1,9 @@
+*.o
+*.a
+/terminal
+/fg-run
+/wide
+/schedule_check
+/slack_check
+/batch_check
+/wide_bench

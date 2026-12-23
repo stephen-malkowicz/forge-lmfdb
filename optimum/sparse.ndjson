@@ -1,0 +1,1 @@
+{"mode":"sparse","horizon":4,"width":16,"body_base":112,"kernel_base":8,"body":626,"deferred":29,"kernel":345,"lists":2997,"placements":523830016,"evaluated":31331,"dictionary":[80,79],"retained":11,"cap":387,"gates":1148,"cuts":[387,774],"local_gates":1148,"min_cap":387,"best_cuts":[387,774],"live":[16,16],"peak":85,"pairs_at_min":1,"search_ns":2949120260}
