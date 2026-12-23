@@ -1,0 +1,142 @@
+{
+  "schema": "forge.planning.audit/1",
+  "date": "2026-12-23",
+  "tree": "757d1ba11c87d966a4c276d12e79770c07a7ee3f",
+  "reconstruction": "4b54167 archive plus precision fixtures and sources from 757d1ba",
+  "tier": "single sandbox observation",
+  "host": {
+    "arch": "x86_64",
+    "model": "AMD EPYC 9V74",
+    "allowed_logical": 9,
+    "page_bytes": 4096,
+    "mem_total_KiB": 10206448,
+    "swap_KiB": 0,
+    "cgroup_cpu_max": null,
+    "cgroup_memory_max": null,
+    "workspace": "ext4",
+    "compiler": "GCC 14.2.0",
+    "build_jobs": 2,
+    "OMP_NUM_THREADS_default": 2
+  },
+  "baseline_checks": [
+    {
+      "test": "unassisted",
+      "exit": 2,
+      "elapsed_ms": 25
+    },
+    {
+      "test": "root",
+      "exit": 0,
+      "elapsed_ms": 2903
+    },
+    {
+      "test": "fast",
+      "exit": 0,
+      "elapsed_ms": 45369
+    },
+    {
+      "test": "reuse",
+      "exit": 0,
+      "elapsed_ms": 31798
+    },
+    {
+      "test": "optimum",
+      "exit": 0,
+      "elapsed_ms": 43034
+    },
+    {
+      "test": "precision",
+      "exit": 0,
+      "elapsed_ms": 8236
+    },
+    {
+      "test": "lanes",
+      "exit": 0,
+      "elapsed_ms": 35334
+    },
+    {
+      "test": "bench",
+      "exit": 0,
+      "elapsed_ms": 735
+    }
+  ],
+  "unassisted_failure": "json-c/json.h absent. Remaining checks used previously staged development headers and libjson-c.so.5",
+  "extra": {
+    "lean": "4.19.0, explicit Layer.lean succeeded after implicit skip",
+    "grid_sha256": "d64aacac64733f74445c53a769d0f2b72827b31269a5b1e291e3a00ae7c45b47",
+    "grid_status": "external 16-ring verification passed",
+    "grid_threads": 3
+  },
+  "real": {
+    "sha256_whole_file": "97cb097fce36bc2ebcc96bda6afd7607ff5f080578d12f35df05f013b6c74fc8",
+    "bytes": 6119,
+    "identical_repacks": 2,
+    "labels": 3,
+    "ordinates": 289,
+    "integral": 220,
+    "slots": 300,
+    "usable_for_sample_probe": 1
+  },
+  "negative_controls": {
+    "audit_dev_full_exit": 0,
+    "summary_dev_full_exit": 1,
+    "manifest_false_metadata_accepted": true,
+    "invalid_probe_overlay_accepted": true,
+    "flip_hecke_guard": {
+      "exit": 0,
+      "cells_before": 46,
+      "cells_after": 0,
+      "rectangles_before": 618,
+      "rectangles_after": 0
+    }
+  },
+  "synthetic_scan": {
+    "rows": 10000,
+    "image_bytes": 1204459,
+    "image_sha256": "adab97bfb48adff58d4d546755cee81ee8aff08c94926110d7e4311c738c7c55",
+    "pack_process_ns": 31534111,
+    "open_validate_ns": 2082485,
+    "pack_peak_kib": 6244,
+    "reader_peak_kib": 4296,
+    "reader_major_faults": 0,
+    "batches": 15,
+    "repeats": 2000,
+    "native_ns": [
+      3538442,
+      5118743,
+      2093463,
+      2296297,
+      1927663,
+      1891549,
+      1885260,
+      1985100,
+      2330258,
+      1989687,
+      2005210,
+      2037268,
+      1861965,
+      1884308,
+      2176427
+    ],
+    "scalar_ns": [
+      22423970,
+      17571085,
+      15483723,
+      15651424,
+      19646271,
+      15487058,
+      17123734,
+      18968212,
+      18182204,
+      15999191,
+      19463727,
+      13705934,
+      17853129,
+      13726965,
+      19766100
+    ],
+    "native_median_ns": 2005210,
+    "scalar_median_ns": 17571085,
+    "ratio": 8.76272
+  }
+}
