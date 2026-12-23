@@ -35,7 +35,7 @@ The four arguments to `rows_check` give the following measured constructions. Al
 | packed | 2,000 | 15,365 | 13,576 | — | — | 0 |
 | packed-groups | 2,000 | 5,798 | 4,761 | 5,272 | 7 and 13 | 208 |
 
-A missing local plan means that even ignoring width, the original order could not fit three stages. The packed grouped global plan needs 261 and 257 live wires at its best cuts. Retain the local plan for this fixture. Its best cut positions are 1,989 and 3,967. Peak width **inside** the stages is 258. Applying a width cap everywhere would discard the working solution. The measurements compare implementations and give no minimality certificate.
+A missing local plan means that even ignoring width, the original order could not fit three stages. The packed grouped global plan needs 261 and 257 live wires at its best cuts. Retain the local plan for this fixture. Its best cut positions are 1,989 and 3,967. Peak width **inside** the stages is 256. Applying a width cap everywhere would discard the working solution. The measurements compare implementations and give no minimality certificate.
 
 ## Input and accounting contracts
 
@@ -55,3 +55,8 @@ The CSV compares density alone to $2^{-0.6L}$ using the existing [outward-rounde
 ## Regression coverage
 
 The deterministic controls compare 15,000 prefix matrices in two modes with exhaustive ordered pairs and check 20,000 prices against long double. The DAG suite checks 20,000 generated DAGs and 40,000 rewrites against slower width and arithmetic oracles. Arithmetic checks include 6,320 terminal sums, 11,664 selector cases and all 81 honest bit inclusions through width four. Process tests cover malformed records, unavailable counters, log privacy and exit propagation. The finite controls exercise the implementations separately from the manuscript-dependent claims.
+## Independent build from the private archive
+
+The [repeat trials](recheck.ndjson) used the clean GitHub archive at 6a690f7. All gate counts, legal cut counts and live widths in the word comparison reproduced exactly. The repeated-product control ran in 64.77 ms per batch before optimization and 29.60 ms after a 35.66 ms global build. On this run the first batch alone did not recover the setup cost. For the low-repetition control the corresponding times were 45.54 ms, 52.79 ms and 61.23 ms. Keep both plans available and amortize preprocessing over repeated replays only when a measured saving exists.
+
+The one-million-row prefix medians on this repeat were 398.19 ms for comparison sort, 145.18 ms for radix and 21.04 ms for preordered input. The ordering of the methods persisted in both runs. No portable timing guarantee follows.
