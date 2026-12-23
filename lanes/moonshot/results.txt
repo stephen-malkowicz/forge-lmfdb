@@ -1,0 +1,32 @@
+label=1-1-1.1-r0-0-0 ratios=28 mean=0.603387 alternating=0.584264,0.622509
+label=1-5-5.2-r1-0-0 ratios=128 mean=0.665292 alternating=0.672085,0.658499
+label=1-5-5.3-r1-0-0 ratios=127 mean=0.651841 alternating=0.655501,0.648123
+q=1 w=0.090 nodes=60 residual=7.5899e-19 omitted_majorant=5.3775e-38 grid_delta=4.8789e-19 binary64_delta=1.1388e-15
+q=5 w=0.040 nodes=259 residual=3.2664e-15 omitted_majorant=1.0280e-34 grid_delta=1.5252e-19 binary64_delta=3.1507e-15
+p= 2 raw=+0.0000+1.0000i deconvolved=+0.000000+1.000000i error=2.155e-15
+p= 3 raw=-0.0000-1.0000i deconvolved=+0.000000-1.000000i error=2.502e-15
+p= 7 raw=-0.0000+0.9987i deconvolved=+0.000000+1.000000i error=2.795e-15
+p=11 raw=+1.0000-0.0002i deconvolved=+1.000000-0.000000i error=4.509e-15
+p=13 raw=+0.0002-1.0000i deconvolved=+0.000000-1.000000i error=3.282e-15
+p=17 raw=+0.0594+1.0000i deconvolved=-0.000000+1.000000i error=3.498e-15
+p=19 raw=-1.0000+0.0213i deconvolved=-1.000000+0.000000i error=4.722e-15
+p=23 raw=-0.0000-0.9999i deconvolved=+0.000000-1.000000i error=3.554e-15
+p=29 raw=-0.7543+0.0780i deconvolved=-1.000000+0.000000i error=2.927e-13
+p=31 raw=+0.7475+0.1459i deconvolved=+1.000000-0.000000i error=1.547e-12
+p=37 raw=+0.0363+0.9995i deconvolved=+0.000000+1.000000i error=7.224e-10
+p=41 raw=+1.0000-0.4459i deconvolved=+1.000000+0.000000i error=2.096e-08
+p=43 raw=+0.4953-0.9165i deconvolved=+0.000000-1.000000i error=4.571e-08
+p=47 raw=-0.2846+0.9031i deconvolved=-0.000000+1.000000i error=4.783e-07
+p=53 raw=-0.0992-0.9887i deconvolved=-0.000004-0.999998i error=4.394e-06
+p=59 raw=-0.3200-0.0220i deconvolved=-0.999834-0.000084i error=1.866e-04
+p=61 raw=+0.2080+0.0602i deconvolved=+0.999672+0.000166i error=3.676e-04
+raw=17/17 deconvolved=17/17 joint_root_calls=7/7 max_error=3.6759e-04 tail_effect_bound=1.5727e-03 l_inf_amplifier=1.7645e+01
+ordered_pairs_including_square_moduli=9/49
+height=10 offset=0 phase=11/17 even_square=10/17 chart=4/7
+height=20 offset=0 phase=12/17 even_square=12/17 chart=4/7
+height=40 offset=0 phase=17/17 even_square=14/17 chart=6/7
+height=80 offset=0 phase=17/17 even_square=17/17 chart=7/7
+height=160 offset=0 phase=17/17 even_square=17/17 chart=7/7
+height=200 offset=0 phase=17/17 even_square=17/17 chart=7/7
+height=200 offset=1 phase=2/17 even_square=16/17 chart=7/7
+sign_shuffles=256 mean_phase=11.762/17 mean_rounded_square=16.641/17 best_phase=17 ties=2 even_square=17/17
