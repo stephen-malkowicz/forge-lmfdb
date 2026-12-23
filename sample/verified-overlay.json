@@ -1,0 +1,204 @@
+{
+  "anchors": {
+    "DB64.B2": {
+      "check": "A residue support matrix does not determine a minimum selected cover.",
+      "line": 6
+    },
+    "DB64.D1": {
+      "check": "Compare empirical dependence across prime pairs. The catalog supplies no paid partner trajectories.",
+      "line": 14
+    },
+    "PC.A2": {
+      "check": "State the field and matrix for each rank. Keep analytic vanishing order separate.",
+      "head": "4da3b63e2bd97c6926074ac56a86c52df01ff1d796f1b694030e88aea9106cfd",
+      "pointer": "/tasks/13",
+      "title": "Audit rank conversions"
+    },
+    "PC.E1": {
+      "check": "Specify which eligible records receive probability mass before reporting entropy.",
+      "head": "54d254de2b2b090f7238b4986a81717fe35645c4e8fe26355c4e09f9bdff7b5a",
+      "pointer": "/tasks/7",
+      "title": "Separate abstract information from probability"
+    },
+    "PC.K1": {
+      "check": "Trace each numerical observation to its archived API page, row and mapped image.",
+      "head": "7d30349e78c1ce8ec4d4d30f9f14a5905f8eab84a7f861011b1d787e807d5dd9",
+      "pointer": "/tasks/0",
+      "title": "Freeze conventions and source scope"
+    }
+  },
+  "experiment": {
+    "id": "sha256:1099c15f8bb82b84f2c82d79f624ec91f2bf3b0f902a95e16f935d52b0a0ca7d",
+    "result": {
+      "collision_pairs": 0,
+      "collision_probability": null,
+      "counts": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "entropy_joint_bits": 0,
+      "entropy_p_bits": 0,
+      "entropy_q_bits": 0,
+      "missing_both": 0,
+      "missing_p_only": 0,
+      "missing_q_only": 0,
+      "mixed_weights": false,
+      "modulus": 3,
+      "mutual_information_bits": 0,
+      "nonrational": 2,
+      "p": 2,
+      "q": 3,
+      "rank_f2": 1,
+      "rank_f3": 1,
+      "rational_unknown": 0,
+      "rows": 3,
+      "support_cells": 1,
+      "used": 1,
+      "weight_max": 0,
+      "weight_min": 0,
+      "weight_missing": 0
+    },
+    "snapshot": "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c"
+  },
+  "index": {
+    "backlinks": {
+      "DB64.B2": [
+        "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c"
+      ],
+      "DB64.D1": [
+        "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c"
+      ],
+      "PC.A2": [
+        "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c"
+      ],
+      "PC.E1": [
+        "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c"
+      ],
+      "PC.K1": [
+        "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c"
+      ]
+    }
+  },
+  "links": [
+    {
+      "relation": "audit-reference",
+      "source": "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c",
+      "target": "DB64.B2"
+    },
+    {
+      "relation": "audit-reference",
+      "source": "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c",
+      "target": "DB64.D1"
+    },
+    {
+      "relation": "audit-reference",
+      "source": "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c",
+      "target": "PC.A2"
+    },
+    {
+      "relation": "audit-reference",
+      "source": "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c",
+      "target": "PC.E1"
+    },
+    {
+      "relation": "audit-reference",
+      "source": "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c",
+      "target": "PC.K1"
+    }
+  ],
+  "records": {
+    "LMFDB.lfunc_lfunctions:1-1-1.1-r0-0-0": {
+      "Lhash": "17917892809981029483707922301037",
+      "coeff_count": 100,
+      "conductor": "1",
+      "degree": 1,
+      "export_line": 1,
+      "label": "1-1-1.1-r0-0-0",
+      "motivic_weight": 0,
+      "order_of_vanishing": 0,
+      "page_row": 0,
+      "page_sha256": "48f88e9ac34608630cd07760bd46a0e8a8d3a813083947b49ac08c605c2fc1ac",
+      "primitive": true,
+      "rational": true,
+      "self_dual": true,
+      "url": "https://www.lmfdb.org/L/data/1-1-1.1-r0-0-0",
+      "z1_binary64": 14.134725141734695,
+      "zero_count": 30
+    },
+    "LMFDB.lfunc_lfunctions:1-5-5.2-r1-0-0": {
+      "Lhash": "dirichlet_L_5.2",
+      "coeff_count": 100,
+      "conductor": "5",
+      "degree": 1,
+      "export_line": 2,
+      "label": "1-5-5.2-r1-0-0",
+      "motivic_weight": 0,
+      "order_of_vanishing": 0,
+      "page_row": 0,
+      "page_sha256": "9389d7f50b1e508ee6298411b8b2fdb57deb2bb435191b503a54b5c9ef17c8c4",
+      "primitive": true,
+      "rational": false,
+      "self_dual": false,
+      "url": "https://www.lmfdb.org/L/data/1-5-5.2-r1-0-0",
+      "z1_binary64": 6.1835781954508535,
+      "zero_count": 130
+    },
+    "LMFDB.lfunc_lfunctions:1-5-5.3-r1-0-0": {
+      "Lhash": "dirichlet_L_5.3",
+      "coeff_count": 100,
+      "conductor": "5",
+      "degree": 1,
+      "export_line": 3,
+      "label": "1-5-5.3-r1-0-0",
+      "motivic_weight": 0,
+      "order_of_vanishing": 0,
+      "page_row": 1,
+      "page_sha256": "9389d7f50b1e508ee6298411b8b2fdb57deb2bb435191b503a54b5c9ef17c8c4",
+      "primitive": true,
+      "rational": false,
+      "self_dual": false,
+      "url": "https://www.lmfdb.org/L/data/1-5-5.3-r1-0-0",
+      "z1_binary64": 4.1329037052128514,
+      "zero_count": 129
+    }
+  },
+  "schema": "forge-lmfdb-overlay/1",
+  "scope": "navigation-only",
+  "snapshot": {
+    "id": "sha256:cb84823ad9e3d5c1b4f629ba79dab77b3625f7182b0bc3b8d0cfce469db0cd0c",
+    "image_sha256": "97cb097fce36bc2ebcc96bda6afd7607ff5f080578d12f35df05f013b6c74fc8",
+    "row_count": 3
+  },
+  "sources": {
+    "DB64": {
+      "name": "DB64_Lanes.csv",
+      "sha256": "d0e2de68709412a58ad859bdbdea06f23159ea253642db660cbc1e3746619ee2",
+      "verified": true
+    },
+    "LMFDB": {
+      "table": "lfunc_lfunctions",
+      "url": "https://www.lmfdb.org/api/lfunc_lfunctions/"
+    },
+    "PC": {
+      "content_sha256": "86b9831cb200086c525afeb6c8be62fa77077d0eba7bfeed352b1efe194a4db3",
+      "edition": "0.11",
+      "name": "Pincer_Cost_KB.json",
+      "schema": "pincer-cost/2",
+      "sha256": "07c586d7322e6e672346e0b28d454e3e0ec1877708ec9e458bb8d79b2b1a6f79",
+      "verified": true
+    }
+  }
+}
