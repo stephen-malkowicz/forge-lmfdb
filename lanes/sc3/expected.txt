@@ -1,0 +1,11 @@
+Cubic and square counts at 44 prime powers agree.
+n,ordered_pairs_at_20n,ordered_pairs_at_20n_plus_1
+2,96,32
+3,2025,243
+4,24576,1024
+5,50625,3125
+7,780325,16807
+9,7026831,59049
+11,6456681,161051
+13,34987225,371293
+400 random gcd reductions, 3 deep classes, 5000 positive realizations and 20000 derivative trials passed.
