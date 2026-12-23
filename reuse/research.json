@@ -1,0 +1,87 @@
+{
+  "schema": "forge-lf/staged-crossing/2",
+  "edition": "2026-12-23",
+  "parent": "../fast/research.json",
+  "lane": 3,
+  "proof_target": {
+    "stages": 3,
+    "budget": "2G",
+    "width": "o(L) at both cuts",
+    "coverage_min": "2^(-0.6L)",
+    "cofinal": true,
+    "status": "open"
+  },
+  "claims": [
+    {
+      "id": "native.shared",
+      "note": "Native.md",
+      "status": "conditional_modular_construction",
+      "inputs": [
+        "slotted FP/NQ fixed once before diagonalization",
+        "PCB 2.2 stationary template",
+        "j^2=o(D)"
+      ],
+      "limitation": "Both endpoints have nonzero integer discrepancy"
+    },
+    {
+      "id": "prefix.paid",
+      "note": "Crossing.md",
+      "status": "conditional_lower_bound",
+      "inputs": [
+        "native.shared",
+        "PA pp. 15–18 adaptive radix plan",
+        "fixed-modulus PNT"
+      ],
+      "budget": "2G",
+      "width": "O_F(1) at both cuts",
+      "coverage_min": "2^(-(0.6465525722001606+o(1))L)",
+      "target_density_price": "2G+(0.0465525722001606+o(1))D"
+    },
+    {
+      "id": "prefix.false_limit",
+      "note": "Crossing.md",
+      "status": "conditional_upper_bound",
+      "inputs": [
+        "FP interface estimate",
+        "X.10 for unrestricted heights"
+      ],
+      "limitation": "both endpoints false"
+    },
+    {
+      "id": "selector.error",
+      "note": "Selector.md",
+      "status": "integer_identity",
+      "claim": "P^2 divides e_x(e_y-e_x)(e_R-e_y), first honest sentinel e_x >= P^(1-3b/n)"
+    },
+    {
+      "id": "selector.reuse",
+      "note": "Selector.md",
+      "status": "integer_identity",
+      "inputs": [
+        "paid trit code and exact cubic quotient",
+        "two paid product quotients",
+        "common terminal data"
+      ]
+    },
+    {
+      "id": "groups.normalized",
+      "note": "Groups.md",
+      "status": "integer_identity",
+      "inputs": [
+        "three group products",
+        "nine paid cofactors",
+        "common terminal data"
+      ],
+      "open": "Joint low-cost synthesis on a full accepting history"
+    }
+  ],
+  "controls": [
+    "rows.ndjson",
+    "gates.ndjson",
+    "prefix.ndjson",
+    "observe_bench.ndjson",
+    "ring_profile.ndjson",
+    "team.ndjson"
+  ],
+  "limits": "No compiled scanner, separation or infinite target-budget proof."
+}

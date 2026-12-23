@@ -1,0 +1,10 @@
+*.o
+*.a
+/gateaudit
+/observe
+/prefix
+/gates_bench
+/native_check
+/selector_check
+/prefix_check
+/rows_check
