@@ -1,5 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include "internal.h"
+#include "meter.h"
 #include <json-c/json.h>
 #include <errno.h>
 #include <err.h>
@@ -144,13 +145,17 @@ static void count(const LF *v,char **args,int repeat) {
         times=strtoul(args[2],&end,10);
         if (*end || !times || times>1000000) errx(2,"repeats must be 1..1000000");
     }
+    LF_BEGIN();
     size_t ref=0;
     for (size_t i=0;i<v->n;i++)
         if (isfinite(v->z1[i]) && lo<=v->z1[i] && v->z1[i]<hi) ref++;
+    LF_END("count.reference",v->n*sizeof(double));
+    LF_MARK();
     uint64_t before=ns();
     for (unsigned long i=0;i<times;i++)
         if (lf_count(v,lo,hi)!=ref) errx(1,"range count mismatch");
     uint64_t elapsed=ns()-before;
+    LF_END("count.queries",times*v->n*sizeof(double));
     printf("{\"image_sha256\":\"%s\",\"rows\":%zu,\"lower\":%.17g,\"upper_exclusive\":%.17g,"
            "\"count\":%zu,\"repeats\":%lu,\"scan_ns\":%" PRIu64 "}\n",
            v->image_sha256,v->n,lo,hi,ref,times,elapsed);
@@ -167,6 +172,7 @@ int main(int argc,char **argv) {
     LF v;
     if (lf_open(&v,argv[2])) err(1,"open/verify %s",argv[2]);
     int rc=0;
+    LF_BEGIN();
     if (!strcmp(cmd,"verify")) verify(&v,(size_t)argc-3,argv+3);
     else if (!strcmp(cmd,"summary") && argc==3) summary(&v);
     else if (!strcmp(cmd,"rows") && argc==3) {
@@ -179,6 +185,9 @@ int main(int argc,char **argv) {
     } else if (!strcmp(cmd,"count") && (argc==5 || argc==6)) count(&v,argv+3,argc==6);
     else if (!strcmp(cmd,"probe")) rc=probe(&v,argc-3,argv+3);
     else rc=usage(stderr);
+    if (!strcmp(cmd,"verify")) LF_END("verify.sources",0);
+    if (!strcmp(cmd,"probe")) LF_END("probe.compute_output",0);
+    if (!strcmp(cmd,"rows")) LF_END("rows.output",0);
     lf_close(&v);
     return fflush(stdout) || ferror(stdout) ? 1 : rc;
 }

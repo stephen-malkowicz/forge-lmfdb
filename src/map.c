@@ -1,5 +1,6 @@
 #define _GNU_SOURCE
 #include "internal.h"
+#include "meter.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <math.h>
@@ -97,6 +98,7 @@ static int digest(const uint8_t *data,size_t len,uint8_t sum[32]) {
 }
 
 int lf_open(LF *v, const char *path) {
+    LF_BEGIN();
     *v=(LF){0};
     int fd=open(path,O_RDONLY|O_CLOEXEC|O_NOFOLLOW);
     if (fd<0) return -1;
@@ -106,13 +108,25 @@ int lf_open(LF *v, const char *path) {
         close(fd); errno=EINVAL; return -1;
     }
     size_t size=(size_t)st.st_size;
+    LF_END("open.stat",0);
+    LF_MARK();
     void *p=mmap(NULL,size,PROT_READ,MAP_PRIVATE,fd,0);
     int saved=errno;
+    LF_END("open.mmap",size);
     close(fd);
     if (p==MAP_FAILED) {errno=saved; return -1;}
     const uint8_t *data=p;
     uint8_t sum[32];
-    if (lf_layout(v,p,data,size)!=size || !digest(data,size,sum) || !valid(v,p)) {
+    LF_MARK();
+    int ok=lf_layout(v,p,data,size)==size;
+    LF_END("open.layout",0);
+    LF_MARK();
+    if (ok) ok=digest(data,size,sum);
+    LF_END("open.digest",size);
+    LF_MARK();
+    if (ok) ok=valid(v,p);
+    LF_END("open.structure",size);
+    if (!ok) {
         munmap(p,size);
         *v=(LF){0}; errno=EINVAL; return -1;
     }
@@ -121,7 +135,9 @@ int lf_open(LF *v, const char *path) {
 }
 
 void lf_close(LF *v) {
+    LF_BEGIN();
     if (v->base) munmap((void *)v->base,v->bytes);
+    LF_END("close.munmap",v->bytes);
     *v=(LF){0};
 }
 
@@ -129,8 +145,18 @@ void lf_close(LF *v) {
 int lf_publish(const char *path, const void *map, size_t bytes) {
     char *tmp;
     if (asprintf(&tmp,"%s.tmp.XXXXXX",path)<0) return -1;
+    /* Use a trusted, stable destination directory. A directory sync failure
+       after link leaves a verified file visible with uncertain durability. */
+    LF_BEGIN();
+    char *slash=strrchr(tmp,'/');
+    if (slash) *slash=0;
+    int dir=open(slash?(*tmp?tmp:"/"):".",O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+    if (slash) *slash='/';
+    if (dir<0) {free(tmp);return -1;}
     int fd=mkstemp(tmp);
-    if (fd<0) {free(tmp);return -1;}
+    if (fd<0) {int e=errno; close(dir);free(tmp);errno=e;return -1;}
+    LF_END("publish.create",0);
+    LF_MARK();
     int rc=-1;
     size_t pos=0;
     while (pos<bytes) {
@@ -139,18 +165,29 @@ int lf_publish(const char *path, const void *map, size_t bytes) {
         if (wrote<=0) goto out;
         pos+=(size_t)wrote;
     }
+    LF_END("publish.write",bytes);
+    LF_MARK();
     if (fchmod(fd,0400) || fsync(fd)) goto out;
+    LF_END("publish.sync_file",bytes);
     if (close(fd)) {fd=-1;goto out;}
     fd=-1;
     LF check;
     if (lf_open(&check,tmp)) goto out;
     lf_close(&check);
+    LF_MARK();
     rc=link(tmp,path);
 out:
     {
         int saved=errno;
         if (fd>=0) close(fd);
-        unlink(tmp);
+        if (unlink(tmp) && rc==0) {rc=-1; saved=errno;}
+        if (rc==0) {
+            LF_END("publish.link_unlink",0);
+            LF_MARK();
+            if (fsync(dir)) {rc=-1; saved=errno;}
+            LF_END("publish.sync_dir",0);
+        }
+        close(dir);
         free(tmp);
         errno=saved;
     }
