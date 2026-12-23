@@ -1,0 +1,57 @@
+{
+  "schema": "forge-lf/staged-crossing/1",
+  "edition": "2026-12-23",
+  "parent": "../lanes/targets.json",
+  "lane": 3,
+  "anchors": "../kb/anchors.json",
+  "source_manifest": "../lanes/research-inputs.sha256",
+  "proof_target": {
+    "stages": 3,
+    "budget": "2G",
+    "width": "o(L) at both cuts",
+    "coverage_min": "2^(-0.6L)",
+    "cofinal": true,
+    "status": "open"
+  },
+  "claims": [
+    {
+      "id": "slot.lift",
+      "note": "Submission.md",
+      "status": "conditional_nonuniform_construction",
+      "inputs": [
+        "FP pp. 2–8 at its own tag",
+        "NQ §§4–6",
+        "dedicated natural power slots"
+      ],
+      "coverage": "all ordered pairs",
+      "cost": "2s(G+2 mu D) + O_F(D+j+1)",
+      "exclusion": "fails exact width power on each endpoint"
+    },
+    {
+      "id": "slot.space",
+      "note": "Submission.md",
+      "status": "paper_bound",
+      "applies_to": "both endpoints false and O(D) live throughout",
+      "necessary": "2G + 2 mu D - O(D) at density 2^(-O(L))"
+    },
+    {
+      "id": "native.scalar",
+      "note": "Core.md",
+      "status": "conditional_exclusion",
+      "inputs": [
+        "NQ native first-parent word test",
+        "FP CutAudit",
+        "Crossing X.10"
+      ],
+      "applies_to": "one rational parameter for I,E with restricted degree, coefficient heights and menu"
+    },
+    {
+      "id": "width.check",
+      "source": "stage.c",
+      "test": "stage_check.c",
+      "status": "syntax_and_wire_counts_only"
+    }
+  ],
+  "complete_passing_catalog": false,
+  "separation_established": false
+}
