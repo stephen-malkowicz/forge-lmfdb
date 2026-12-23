@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "PC": {
+      "name": "Pincer_Cost_KB.json", "schema": "pincer-cost/2", "edition": "0.11",
+      "sha256": "07c586d7322e6e672346e0b28d454e3e0ec1877708ec9e458bb8d79b2b1a6f79",
+      "content_sha256": "86b9831cb200086c525afeb6c8be62fa77077d0eba7bfeed352b1efe194a4db3"
+    },
+    "DB64": {
+      "name": "DB64_Lanes.csv",
+      "sha256": "d0e2de68709412a58ad859bdbdea06f23159ea253642db660cbc1e3746619ee2"
+    },
+    "LMFDB": {
+      "table": "lfunc_lfunctions", "url": "https://www.lmfdb.org/api/lfunc_lfunctions/"
+    }
+  },
+  "anchors": {
+    "PC.K1": {"pointer": "/tasks/0", "check": "Trace each numerical observation to its archived API page, row and mapped image."},
+    "PC.E1": {"pointer": "/tasks/7", "check": "Specify which eligible records receive probability mass before reporting entropy."},
+    "PC.A2": {"pointer": "/tasks/13", "check": "State the field and matrix for each rank. Keep analytic vanishing order separate."},
+    "DB64.B2": {"line": 6, "check": "A residue support matrix does not determine a minimum selected cover."},
+    "DB64.D1": {"line": 14, "check": "Compare empirical dependence across prime pairs. The catalog supplies no paid partner trajectories."}
+  }
+}
