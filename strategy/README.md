@@ -1,5 +1,7 @@
 # Forge research engineering plan
 
+> Historical plan. The source repository is now public. Treat the private-release assumptions below as historical. Current requirements are in [CONTRIBUTION.md](../CONTRIBUTION.md).
+
 **Decision memo · 23 December 2026 · Private · Proposed**  
 Baseline [757d1ba](https://github.com/stephen-malkowicz/forge-lmfdb/tree/757d1ba11c87d966a4c276d12e79770c07a7ee3f) · [Engineering backlog](Backlog.csv) · [Audit findings](Audit.md) · [Raw baseline](Baseline.json)
 
