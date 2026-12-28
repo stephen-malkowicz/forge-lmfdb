@@ -1,0 +1,155 @@
+#!/usr/bin/env bash
+# Keep proof search and SQL generation in Agda. This adapter only builds,
+# validates and queries the disposable index.
+set -euo pipefail
+export LC_ALL=C.UTF-8
+root=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
+src=$root/formal/FourLeaves
+out=$root/work/four-leaves
+db=$out/FourLeaves.sqlite
+stamp=$out/receipt.sha256
+
+usage() {
+    cat <<'HELP'
+Usage: bash tools/four-leaves COMMAND [NUMBER]
+  check        Check the entire Cubical Agda proof in a temporary directory
+  build        Check, export and validate a fresh local index
+  verify       Check the receipt, current source, data and database integrity
+  gap N        Evaluate maximum output and least omission at 0 to 3 gates
+  day N        Read the dated lesson (unknown dates return [])
+  stage N      Read a worked exercise at level 0 through 6
+  deps N       Read the transitive prerequisites for a date
+  square       Read the four rows of the calendar square
+  test         Run the isolated success and failure cases
+HELP
+}
+
+die() { printf 'four-leaves: %s\n' "$*" >&2; exit 1; }
+need() { local tool; for tool; do command -v "$tool" >/dev/null || die "missing $tool"; done; }
+
+check_sources() {
+    need agda
+    mkdir "$tmp/source"
+    cp "$src"/*.agda "$tmp/source/"
+    (cd "$tmp/source" && agda --no-libraries --ignore-interfaces --safe --cubical -Werror FourLeaves.agda) >&2
+}
+
+sql() {
+    local path=$1
+    shift
+    sqlite3 -init /dev/null -safe -batch -bail -readonly "$path" "$@"
+}
+
+# Only fixed queries or canonical decimal arguments reach SQLite.
+validate() {
+    local path=$1 summary fk
+    [[ $(sql "$path" 'PRAGMA integrity_check;') == ok ]] || die "integrity check failed"
+    fk=$(sql "$path" 'PRAGMA foreign_key_check;')
+    [[ -z $fk ]] || die "foreign key check failed"
+    summary=$(sql "$path" "
+      SELECT (SELECT user_version FROM pragma_user_version),
+        (SELECT count(*) FROM rosetta),
+        (SELECT count(*) FROM stage),
+        (SELECT count(*) FROM dependency),
+        (SELECT group_concat(substr(incipit,1,1),'') FROM (SELECT incipit FROM lesson ORDER BY position)),
+        (SELECT group_concat(residue,'') FROM (SELECT residue FROM rosetta ORDER BY position)),
+        (SELECT content FROM imprint WHERE title='determinant'),
+        (SELECT content FROM imprint WHERE title='ordinal'),
+        (SELECT content FROM imprint WHERE title='tickets');")
+    [[ $summary == '1|16|7|27|READTHEDATESMODV|2414143202110242|-18|87953341797|152587890625' ]] ||
+        die "unexpected Four Leaves contents"
+}
+
+# Relative filenames make the receipt reproducible across worktrees.
+receipt() {
+    (cd "$1" && sha256sum -- *.agda)
+    (cd "$2" && sha256sum -- FourLeaves.sqlite)
+}
+
+verify() {
+    need sqlite3 sha256sum
+    [[ -s $db && -s $stamp ]] || die "missing index or receipt; run build"
+    local expected
+    expected=$(receipt "$src" "$out")
+    [[ $expected == "$(<"$stamp")" ]] || die "source or index changed; run build"
+    validate "$db"
+}
+
+# The interaction protocol carries exactly one normalized string.
+# Arguments are internal module names and fixed expressions below.
+normalize() (
+    cd "$tmp/source"
+    printf 'IOTCM "%s.agda" None Direct (Cmd_load "%s.agda" [])\nIOTCM "%s.agda" None Direct (Cmd_compute_toplevel DefaultCompute "%s")\n' \
+        "$1" "$1" "$1" "$2" |
+        agda --no-libraries --interaction-json --interaction-exit-on-error |
+        sed -e 's/^JSON> //' -e '/^$/d' |
+        jq -ers '[.[] | select(.info.kind == "NormalForm") | .info.expr | fromjson]
+          | if length == 1 and (.[0] | type == "string" and length > 0)
+            then .[0] else error("expected one normalized string from Agda") end'
+)
+build() {
+    need agda jq sqlite3 sha256sum
+    mkdir -p "$out"
+    tmp=$(mktemp -d "$out/.build.XXXXXXXX")
+    trap 'rm -rf -- "$tmp"' EXIT
+    check_sources
+    normalize SQLite sqlite >"$tmp/index.sql"
+    sqlite3 -init /dev/null -safe -batch -bail "$tmp/FourLeaves.sqlite" <"$tmp/index.sql"
+    validate "$tmp/FourLeaves.sqlite"
+    receipt "$tmp/source" "$tmp" >"$tmp/receipt.sha256"
+    receipt "$src" "$tmp" | cmp -s - "$tmp/receipt.sha256" || die "sources changed during build"
+    # An interrupted pair of renames is detectable by the receipt.
+    mv -fT "$tmp/FourLeaves.sqlite" "$db"
+    mv -fT "$tmp/receipt.sha256" "$stamp"
+    verify
+    printf '%s\n' "$db"
+}
+
+read_rows() {
+    verify
+    local rows
+    rows=$(sql "$db" -json "$1")
+    printf '%s\n' "${rows:-[]}"
+}
+
+cmd=${1:-help}
+case "$cmd" in
+    day|stage|deps|gap)
+        [[ $# == 2 && $2 =~ ^(0|[1-9][0-9]{0,8})$ ]] || die "expected one unsigned decimal argument (0 to 999999999)"
+        ;;
+    *) (( $# <= 1 )) || die "unexpected argument" ;;
+esac
+case "$cmd" in
+    check)
+        tmp=$(mktemp -d)
+        trap 'rm -rf -- "$tmp"' EXIT
+        check_sources
+        echo "Four Leaves checked"
+        ;;
+    gap)
+        (( $2 <= 3 )) || die "exhaustive search is limited to 0 through 3 gates"
+        need jq
+        tmp=$(mktemp -d)
+        trap 'rm -rf -- "$tmp"' EXIT
+        check_sources
+        normalize FourLeaves "gap-sample $2" |
+            jq -eRs --argjson requested "$2" '
+              split(",") | map(tonumber)
+              | if length == 3 and .[0] == $requested
+                then [{gates:.[0], maximum:.[1], first_missing:.[2]}]
+                else error("invalid Agda sample") end'
+        ;;
+    build) build ;;
+    verify) verify; echo "Four Leaves index verified" ;;
+    day) read_rows "SELECT * FROM rosetta WHERE day=$2;" ;;
+    stage)
+        (( $2 <= 6 )) || die "stage must be 0 through 6"
+        read_rows "SELECT * FROM stage WHERE level=$2;"
+        ;;
+    deps) read_rows "SELECT r.day,r.notion,r.anchor FROM prerequisites p
+                     JOIN rosetta r ON r.day=p.ancestor WHERE p.day=$2 ORDER BY r.position;" ;;
+    square) read_rows 'SELECT * FROM printed_square ORDER BY leaf;' ;;
+    test) exec bash "$root/tests/four-leaves.sh" ;;
+    help|-h|--help) usage ;;
+    *) usage >&2; exit 2 ;;
+esac
