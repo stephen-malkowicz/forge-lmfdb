@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Export tracked HEAD only. Never infer package contents from an untracked tree.
+set -euo pipefail
+cd -- "$(dirname -- "$0")/.."
+status=$(git status --porcelain --untracked-files=normal)
+[[ -z $status ]] || {
+    echo "Commit or set aside checkout changes before exporting HEAD" >&2
+    exit 1
+}
+rev=$(git rev-parse --verify HEAD)
+mkdir -p out
+dest=out/forge-lmfdb-${rev:0:12}
+[[ ! -e $dest ]] || { echo "Output already exists at $dest" >&2; exit 1; }
+temp=$(mktemp -d out/.handoff.XXXXXXXX)
+trap 'rm -rf -- "$temp"' EXIT
+mkdir "$temp/release"
+git archive --format=tar --prefix=forge-lmfdb/ "$rev" | gzip -n >"$temp/release/source.tar.gz"
+printf '%s\n' "$rev" >"$temp/release/REVISION"
+tar -xzf "$temp/release/source.tar.gz" -C "$temp"
+(
+    cd "$temp/forge-lmfdb"
+    jq -er '.entrypoint, .guide, .skills[]' handoff.json > ../paths
+    while IFS= read -r file; do test -s "$file"; done < ../paths
+    bash tools/four-leaves build >&2
+    bash tools/four-leaves verify >&2
+    # Treat the manifest as data. Only the three bounded queries below
+    # may be selected, and each expected observation must be present.
+    jq -e '[.checks[].args] == [["day","36"],["stage","4"],["gap","3"]]' handoff.json >/dev/null
+    jq -c '.checks[]' handoff.json > ../checks
+    while IFS= read -r probe; do
+        command_name=$(jq -er '.args[0]' <<<"$probe")
+        number=$(jq -er '.args[1]' <<<"$probe")
+        bash tools/four-leaves "$command_name" "$number" </dev/null |
+            jq -e --argjson spec "$probe" \
+                'length == 1 and (.[0] | has($spec.column)) and .[0][$spec.column] == $spec.expected' >/dev/null
+    done < ../checks
+    bash tools/four-leaves test >&2
+)
+(
+    cd "$temp/release"
+    sha256sum REVISION source.tar.gz > SHA256SUMS
+    sha256sum -c SHA256SUMS >&2
+)
+mv -T "$temp/release" "$dest"
+printf '%s\n' "$dest"
