@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "project": "forge-lmfdb",
+  "component": "Four Leaves",
+  "entrypoint": "formal/FourLeaves/FourLeaves.agda",
+  "guide": "HANDOFF.md",
+  "skills": [
+    ".agents/skills/four-leaves-query/SKILL.md",
+    ".agents/skills/four-leaves-audit/SKILL.md"
+  ],
+  "reference_environment": {"os":"Debian 13", "agda":"2.6.4.3", "sqlite3":"3.46.1", "jq":"1.7"},
+  "network_required": false,
+  "commands": {
+    "check": ["bash", "tools/four-leaves", "check"],
+    "build": ["bash", "tools/four-leaves", "build"],
+    "verify": ["bash", "tools/four-leaves", "verify"],
+    "test": ["bash", "tools/four-leaves", "test"]
+  },
+  "checks": [
+    {"args": ["day", "36"], "column": "agda_term", "expected": "Knowledge.lesson k36"},
+    {"args": ["stage", "4"], "column": "theorem", "expected": "Practice.L4.every-routing-fails"},
+    {"args": ["gap", "3"], "column": "first_missing", "expected": 7}
+  ],
+  "lookup": ["bash", "tools/four-leaves"],
+  "index": "work/four-leaves/FourLeaves.sqlite",
+  "source_of_truth": "Safe Cubical Agda terms and the assumptions in their types"
+}

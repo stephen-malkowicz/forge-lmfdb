@@ -4,7 +4,22 @@ Run repeatable numerical experiments on [LMFDB L-functions](https://www.lmfdb.or
 
 This standalone research module exposes a versioned C interface. Fetching, packing, reading, precision auditing and numerical analysis run in C. The knowledge-base adapter uses shell and jq. The project has no Python dependency.
 
-## First run
+## Four Leaves
+
+Use the [Four Leaves guide](docs/four-leaves.md) to check a theorem, query the 16 dated lessons, or run an exact arithmetic experiment. This companion has its own offline build. The existing C tools still build with `make` alone.
+
+```sh
+make leaves-build
+bash tools/four-leaves day 36
+bash tools/four-leaves stage 4
+bash tools/four-leaves gap 3
+```
+
+At three arithmetic gates the maximum output is **16** and the smallest unattainable number is **7**. The two numbers answer different questions. The [Cubical Agda development](formal/FourLeaves/FourLeaves.agda) defines the gate model and proves the general results. The SQLite index provides navigation and the command line checks its freshness.
+
+On Debian 13 the additional packages are `agda-bin jq sqlite3`. The formal project needs only Agda builtins. See the [agent handoff](HANDOFF.md), [repository instructions](AGENTS.md) and [contribution requirements](CONTRIBUTION.md).
+
+## First C run
 
 Use little-endian 64-bit Linux, GCC, GNU Make and binutils, glibc, libcurl, OpenSSL, json-c, GMP and jq. On Debian 13 the build dependencies include `build-essential libcurl4-openssl-dev libssl-dev libjson-c-dev libgmp-dev jq`. The differential tests use GCC's libquadmath. The core reader itself only links libcrypto.
 
