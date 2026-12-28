@@ -90,3 +90,7 @@ decimals: forge-lf lf-audit tests/fuzz_decimal
 	./lf-audit "$$d/gen.lfm" "$$d/gen.json" > "$$d/audit"; \
 	jq -e '.ordinates==100000 and .rounding_errors==0 and .collapsed_gaps==0' "$$d/audit" >/dev/null; \
 	cat "$$d/audit"
+
+.PHONY: leaves-check leaves-build leaves-verify leaves-test
+leaves-check leaves-build leaves-verify leaves-test:
+	bash tools/four-leaves $(@:leaves-%=%)

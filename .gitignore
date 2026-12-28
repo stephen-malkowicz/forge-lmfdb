@@ -22,3 +22,6 @@
 Pincer_Cost_KB.json
 DB64_Lanes.csv
 *.partial.*/
+
+# Cubical Agda produces local interface caches.
+*.agdai
